@@ -13,9 +13,10 @@ export function initMap() {
     attributionControl: true
   });
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    subdomains: 'abcd',
+  // OpenStreetMap's standard tiles need no API key; map.css darkens them
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    className: 'map-tiles-dark',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19
   }).addTo(map);
 

@@ -21,3 +21,5 @@
 .leaflet-control-attribution a { color: var(--muted-2) !important; }
 .leaflet-bar a { background:var(--map-control) !important; color:var(--white-soft) !important; border-color: var(--border) !important; }
 .leaflet-bar a:hover { background:var(--dark-green) !important; }
+
+.map-tiles-dark { filter: invert(1) hue-rotate(180deg) grayscale(.75) brightness(.8) contrast(.95); }
