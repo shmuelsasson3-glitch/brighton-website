@@ -43,19 +43,31 @@ export function initMap() {
     [40.85, -75.10]
   ], style).addTo(map);
 
-  function label(latlng, text) {
+  // Northeast Philadelphia plus Bensalem, Bristol and Levittown
+  const philly = L.polygon([
+    [39.98, -75.09],
+    [40.07, -75.11],
+    [40.14, -75.02],
+    [40.20, -74.88],
+    [40.15, -74.80],
+    [40.08, -74.86],
+    [40.03, -75.00]
+  ], style).addTo(map);
+
+  function label(latlng, text, transform = 'translate(-50%, -50%)') {
     L.marker(latlng, {
       icon: L.divIcon({
         className: '',
-        html: `<div class="area-label"><span class="area-label-dot"></span>${text}</div>`,
+        html: `<div class="area-label" style="transform:${transform}"><span class="area-label-dot"></span>${text}</div>`,
         iconSize: null,
         iconAnchor: null
       })
     }).addTo(map);
   }
 
-  label([40.15, -74.55], 'New Jersey');
+  label([40.80, -74.60], 'New Jersey');
+  label([40.09, -75.12], 'NE Philly', 'translate(-100%, -50%)');
 
-  map.fitBounds(primary.getBounds().pad(0.12));
+  map.fitBounds(primary.getBounds().extend(philly.getBounds()).pad(0.12));
   setTimeout(() => map.invalidateSize(), 250);
 }

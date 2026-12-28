@@ -7,7 +7,7 @@ export function initFooter() {
     <div class="foot-grid">
       <div class="foot-brand">
         <img src="${ASSET_BASE_URL}/assets/images/logo.png" alt="Brighton Lawn & Landscape">
-        <p>Full-service landscape construction and commercial maintenance across New Jersey.</p>
+        <p>Full-service landscape construction and commercial maintenance across New Jersey &amp; Northeast Philadelphia.</p>
       </div>
       <div class="foot-col">
         <h5>Services</h5>
@@ -21,6 +21,7 @@ export function initFooter() {
       <div class="foot-col">
         <h5>Service Area</h5>
         <p>New Jersey</p>
+        <p>Northeast Philadelphia, PA</p>
       </div>
       <div class="foot-col">
         <h5>Contact</h5>
